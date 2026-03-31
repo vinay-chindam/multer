@@ -1,8 +1,9 @@
 import './App.css';
 import { useState,useEffect } from 'react';
+import Sidebar from './components/Sidebar';
 
 function App() {
-
+ 
   function handleDelete(img){
     let filtered=images.filter((item)=>item!==img)
     setImages(filtered)
@@ -10,11 +11,11 @@ function App() {
 
   const [images, setImages] = useState([]);
 
-  useEffect(() => {
-    fetch("http://localhost:4000/files")
-      .then(res => res.json())
-      .then(data => setImages(data));
-  }, []);
+  // useEffect(() => {
+  //   fetch("http://localhost:4000/files")
+  //     .then(res => res.json())
+  //     .then(data => setImages(data));
+  // }, []);
   return (
 
     <>
@@ -42,6 +43,7 @@ function App() {
           
         ))}
       </div>
+      <Sidebar/>
     </div>
     
     </>
